@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>X secolo a.C. - Sfide e scelte | Attività interattiva per la classe seconda</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f1e7d3 0%, #e0d3b8 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            color: #2d2b1f;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #fffef7;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2), 0 0 0 1px #d6c9a8 inset;
+            overflow: hidden;
+            padding: 1.8rem 2rem 2.5rem;
+        }
+
+        .tabs-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #c0a56b;
+            padding-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #e7dcc0;
+            border: none;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 0.8rem 2rem;
+            border-radius: 60px 60px 20px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #4a3b1c;
+            font-family: inherit;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.active {
+            background: #b38b40;
+            color: #fff3e0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            border-bottom: 2px solid #ffdd99;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #cfbc8b;
+            transform: translateY(-2px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            text-align: center;
+            color: #5c3e1f;
+            margin-bottom: 0.5rem;
+            border-left: 8px solid #b87c2e;
+            padding-left: 1rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #6f4e26;
+            margin: 1.5rem 0 0.8rem 0;
+            border-bottom: 2px dotted #ddbc7a;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: #8b5a2b;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .grid-contenuti {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: #fef8ed;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+            border: 1px solid #eeddbb;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 1rem;
+            background: #d9cdad;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            margin: 1.5rem 0;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            background: #0000001a;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 1rem;
+            border: 2px solid #cdb38c;
+        }
+
+        .testo-intro {
+            background: #f2ebda;
+            padding: 1.2rem;
+            border-radius: 1.5rem;
+            font-size: 1.05rem;
+            margin: 1rem 0;
+        }
+
+        .quiz-area {
+            background: #fbf7ed;
+            border-radius: 2rem;
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .domanda {
+            background: #fff3e4;
+            margin-bottom: 2rem;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            border-left: 8px solid #cb8b42;
+        }
+
+        .domanda p {
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .opzione {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 10px 0;
+            background: #ffffffcc;
+            padding: 8px 12px;
+            border-radius: 50px;
+            transition: background 0.1s;
+        }
+        .opzione:hover {
+            background: #f0e5d2;
+        }
+        .opzione input {
+            margin-top: 5px;
+            transform: scale(1.1);
+            accent-color: #b87c2e;
+            cursor: pointer;
+        }
+        .opzione label {
+            cursor: pointer;
+            font-size: 1rem;
+            flex: 1;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 15px;
+            border-radius: 1rem;
+            background: #eae1cf;
+            font-size: 0.95rem;
+            border-left: 5px solid #9b6a2c;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .btn-correggi {
+            background: #8b5a2b;
+            color: white;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 60px;
+            cursor: pointer;
+            margin: 20px 0 10px;
+            transition: all 0.2s;
+            font-family: inherit;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        .btn-correggi:hover {
+            background: #6f451f;
+            transform: scale(1.01);
+        }
+
+        .risultato-generale {
+            font-size: 1.2rem;
+            background: #cfbc8b;
+            padding: 12px;
+            border-radius: 40px;
+            text-align: center;
+            font-weight: bold;
+            color: #2c1c0a;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #6a5a3a;
+            border-top: 1px solid #e3d2b0;
+            padding-top: 1rem;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1rem;
+            }
+            .tab-btn {
+                font-size: 1.1rem;
+                padding: 0.5rem 1rem;
+            }
+            .domanda p {
+                font-size: 1.1rem;
+            }
+        }
+
+        .badge {
+            background: #be8a4b20;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .legenda-note {
+            font-style: italic;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            color: #62542c;
+        }
+        .external-link {
+            background: #f0e5d2;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        .external-link a {
+            color: #8b5a2b;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px dotted;
+        }
+        .external-link a:hover {
+            color: #4f2f10;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="page1">📖 Contenuti & risorse</button>
+        <button class="tab-btn" data-tab="page2">⚔️ Sfida: come reagisci?</button>
+    </div>
+
+    <!-- PAGINA 1: CONTENUTI MULTIMEDIALI con immagini stabili e video affidabile -->
+    <div id="page1" class="page active-page">
+        <h1>🌍 X secolo a.C. in Europa<br><span style="font-size:1.2rem;">Tra crisi, migrazioni e l'alba del ferro</span></h1>
+        <div class="testo-intro">
+            <p><strong>💡 Contesto storico:</strong> Intorno al 1000 a.C., dopo il collasso dell’età del Bronzo, l’Europa vive profondi cambiamenti. Il clima diventa più fresco e instabile, le risorse di rame e stagno (necessari per il bronzo) scarseggiano e popoli interi si spostano alla ricerca di terre fertili. Nascono i primi villaggi fortificati e compare una nuova tecnologia che cambierà la storia: il <strong>ferro</strong>! In questa attività osserverai le difficoltà del periodo e farai scelte come un vero capo tribù.</p>
+        </div>
+
+        <h2>🏺 Difficoltà & reazioni possibili</h2>
+        <div class="grid-contenuti">
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e6/NavanFortIronAge_%282%29.JPG" alt="Ricostruzione di una struttura dell'Età del Ferro - Navan Fort" loading="lazy">
+                <h3>🏚️ Villaggi minacciati</h3>
+                <p>Incertezza e attacchi tra tribù. Molti gruppi costruiscono palizzate e fossati. Nascono i primi "forti di collina", rifugi per la comunità.</p>
+                <small>📷 Navan Fort, Irlanda (CC BY-SA 3.0)</small>
+            </div>
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Lista_IMG_0870_iron_axe_head.JPG" alt="Ascia di ferro dell'età del ferro" loading="lazy">
+                <h3>⚒️ La scoperta del ferro</h3>
+                <p>Intorno al X secolo a.C. si impara a fondere il ferro da minerali locali. È più duro e resistente del bronzo e permette di creare armi e attrezzi migliori. Un'innovazione decisiva!</p>
+                <small>📷 Testa d'ascia in ferro (CC BY-SA 3.0)</small>
+            </div>
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Witham_Shield_cutout.jpg" alt="Scudo dell'Età del Ferro - Witham Shield" loading="lazy">
+                <h3>🛡️ Guerre e alleanze</h3>
+                <p>I conflitti per il controllo delle terre sono frequenti. Le tribù più forti stringono patti e scelgono capi guerrieri. Chi reagisce con astuzia e diplomazia sopravvive.</p>
+                <small>📷 Scudo di Witham, British Museum (CC BY-SA)</small>
+            </div>
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Iron_Age_farming%2C_Butser_Ancient_Farm.jpg" alt="Agricoltura nell'età del ferro - ricostruzione" loading="lazy">
+                <h3>🌾 Clima e carestie</h3>
+                <p>Il clima instabile riduce i raccolti. Alcune comunità iniziano a conservare il cibo in silos, altre migrano verso sud, dove la terra è più generosa. L'adattamento è fondamentale.</p>
+                <small>📷 Butser Ancient Farm (ricostruzione) – CC BY-SA 3.0</small>
+            </div>
+        </div>
+
+        <h2>🎥 Video: Vita e sfide nel X sec. a.C.</h2>
+        <div class="video-container">
+            <!-- Video YouTube affidabile: canale educativo Happy Learning - "The Iron Age" -->
+            <iframe src="https://www.youtube.com/embed/EsTzN7C9-4k" title="The Iron Age - Happy Learning" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="legenda-note">📌 Video didattico "The Iron Age" di Happy Learning – spiega le invenzioni e le difficoltà (fonte YouTube affidabile e stabile).</p>
+        
+        <div class="external-link">
+            <p>🎓 <strong>Risorsa alternativa (BBC Teach – altamente raccomandata):</strong><br>
+            ➡️ <a href="https://www.bbc.co.uk/teach/class-clips-video/articles/zk79wty" target="_blank" rel="noopener noreferrer">Guarda il video della BBC sulla vita nell'Età del Ferro</a><br>
+            <span style="font-size:0.85rem;">Questo video mostra ricostruzioni storiche accurate ed è prodotto specificamente per la scuola.</span></p>
+        </div>
+
+        <h2>📜 Brevi testi – Come affrontavano le difficoltà</h2>
+        <div style="background:#eaddbc; padding: 1rem; border-radius: 1.2rem;">
+            <p><strong>✔️ Reagire alla scarsità:</strong> gli archeologi hanno trovato grandi fosse per immagazzinare grano. Inoltre molti villaggi dell’Europa centrale (Cultura di Hallstatt primitiva) mostrano segni di scambi a lunga distanza per procurarsi sale e metalli.</p>
+            <p><strong>✔️ Organizzazione sociale:</strong> i capi riunivano l’assemblea degli uomini liberi per prendere decisioni (difesa, migrazione, guerra). L’unità era la chiave!</p>
+            <p><strong>✔️ Nuove tecniche:</strong> l’estrazione e la lavorazione del ferro richiedevano forni speciali, e chi imparava questo mestiere diventava un membro prezioso della tribù.</p>
+        </div>
+        <footer>
+            <p>📷 Immagini: Navan Fort © Notafly (CC BY-SA 3.0); Ascia in ferro © Lista IMG 0870 (CC BY-SA 3.0); Scudo di Witham (British Museum, CC BY-SA); Agricoltura Butser Ancient Farm (CC BY-SA 3.0). Video: Happy Learning (YouTube). Link BBC Teach usato come risorsa educativa esterna.</p>
+        </footer>
+    </div>
+
+    <!-- PAGINA 2: TEST INTERATTIVO con 4 domande (risposte multiple possibili) e feedback -->
+    <div id="page2" class="page">
+        <h1>🧠 Prova le tue scelte! <br> Come agiresti nel X sec. a.C.?</h1>
+        <div class="testo-intro">
+            <p>Leggi ogni situazione tipica dell’Europa di 3000 anni fa, seleziona <strong>tutte le risposte che ritieni giuste</strong> (una o più opzioni corrette). Poi premi "CONTROLLA RISPOSTE" e leggi i feedback: capirai le strategie più efficaci per sopravvivere alle difficoltà!</p>
+        </div>
+
+        <div class="quiz-area" id="quizArea">
+            <!-- DOMANDA 1 -->
+            <div class="domanda" data-domanda="1">
+                <p>🌡️ <strong>1. Il clima diventa più freddo e i raccolti sono scarsi da due anni. Il tuo villaggio rischia la fame. Cosa fai?</strong></p>
+                <div class="opzioni">
+                    <div class="opzione"><input type="checkbox" value="a" id="q1_a"> <label for="q1_a">🔮 Preghi gli dei e offri sacrifici nella speranza che il clima migliori.</label></div>
+                    <div class="opzione"><input type="checkbox" value="b" id="q1_b"> <label for="q1_b">🗺️ Organizzi una spedizione verso sud per trovare terre più fertili e stabili.</label></div>
+                    <div class="opzione"><input type="checkbox" value="c" id="q1_c"> <label for="q1_c">🏺 Costruisci grandi magazzini e silos per conservare il cibo durante gli anni magri.</label></div>
+                    <div class="opzione"><input type="checkbox" value="d" id="q1_d"> <label for="q1_d">⚔️ Attacchi il villaggio vicino per rubare le loro riserve di grano.</label></div>
+                </div>
+                <div class="feedback" id="fb1"></div>
+            </div>
+
+            <!-- DOMANDA 2 -->
+            <div class="domanda" data-domanda="2">
+                <p>🏹 <strong>2. Un gruppo di predoni armati ha già saccheggiato due villaggi vicini. Il tuo villaggio è il prossimo bersaglio. Come reagisci?</strong></p>
+                <div class="opzioni">
+                    <div class="opzione"><input type="checkbox" value="a" id="q2_a"> <label for="q2_a">🪵 Rafforzi le difese: palizzata, fossato e torri di avvistamento.</label></div>
+                    <div class="opzione"><input type="checkbox" value="b" id="q2_b"> <label for="q2_b">🤝 Cerchi un’alleanza con un capo potente della regione, promettendo aiuti reciproci.</label></div>
+                    <div class="opzione"><input type="checkbox" value="c" id="q2_c"> <label for="q2_c">🏃 Abbandoni il villaggio e ti nascondi nelle foreste.</label></div>
+                    <div class="opzione"><input type="checkbox" value="d" id="q2_d"> <label for="q2_d">💰 Offri oro e bestiame ai predoni sperando che ti lascino in pace.</label></div>
+                </div>
+                <div class="feedback" id="fb2"></div>
+            </div>
+
+            <!-- DOMANDA 3 -->
+            <div class="domanda" data-domanda="3">
+                <p>⚒️ <strong>3. Hai scoperto come estrarre il ferro dal minerale e forgiare utensili più resistenti del bronzo, ma il processo è complesso. Il bronzo diventa sempre più raro. Cosa fai?</strong></p>
+                <div class="opzioni">
+                    <div class="opzione"><input type="checkbox" value="a" id="q3_a"> <label for="q3_a">📢 Insegni la tecnica ad altri del villaggio per diffondere la conoscenza e produrre più armi/strumenti.</label></div>
+                    <div class="opzione"><input type="checkbox" value="b" id="q3_b"> <label for="q3_b">🤫 Tieni il segreto solo per te e la tua famiglia, per avere un vantaggio personale sul resto della tribù.</label></div>
+                    <div class="opzione"><input type="checkbox" value="c" id="q3_c"> <label for="q3_c">🧭 Abbandoni l’idea e cerchi nuove miniere di stagno per continuare a usare il bronzo.</label></div>
+                    <div class="opzione"><input type="checkbox" value="d" id="q3_d"> <label for="q3_d">🔄 Scambi il ferro grezzo con altre tribù in cambio di cibo e pelli.</label></div>
+                </div>
+                <div class="feedback" id="fb3"></div>
+            </div>
+
+            <!-- DOMANDA 4 -->
+            <div class="domanda" data-domanda="4">
+                <p>👑 <strong>4. La comunità deve scegliere un nuovo capo per organizzare la difesa e le attività quotidiane. Chi è meglio seguire?</strong></p>
+                <div class="opzioni">
+                    <div class="opzione"><input type="checkbox" value="a" id="q4_a"> <label for="q4_a">⚔️ Il guerriero più forte e coraggioso, capace di guidare in battaglia.</label></div>
+                    <div class="opzione"><input type="checkbox" value="b" id="q4_b"> <label for="q4_b">🧙 Il saggio sacerdote che conosce i riti e sa parlare con gli dei, molto rispettato da tutti.</label></div>
+                    <div class="opzione"><input type="checkbox" value="c" id="q4_c"> <label for="q4_c">💰 L’uomo più ricco, che possiede più terra e bestiame.</label></div>
+                    <div class="opzione"><input type="checkbox" value="d" id="q4_d"> <label for="q4_d">👴 Il più anziano del villaggio, anche se non ha molta energia.</label></div>
+                </div>
+                <div class="feedback" id="fb4"></div>
+            </div>
+
+            <button class="btn-correggi" id="correggiBtn">🔍 CONTROLLA RISPOSTE E FEEDBACK</button>
+            <div id="risultatoGenerale" class="risultato-generale"></div>
+            <p class="legenda-note">✅ Alcune domande hanno più risposte corrette: le soluzioni si basano su strategie storiche efficaci (adattamento, innovazione, cooperazione).</p>
+        </div>
+        <footer>🎓 Feedback storico: le soluzioni sono costruite sui comportamenti delle comunità europee del X sec. a.C. (migrazioni, difese collettive, adozione del ferro).</footer>
+    </div>
+</div>
+
+<script>
+    // Navigazione tra le due pagine
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const pages = document.querySelectorAll('.page');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-tab');
+            tabBtns.forEach(b => b.classList.remove('active'));
+            pages.forEach(p => p.classList.remove('active-page'));
+            btn.classList.add('active');
+            document.getElementById(targetId).classList.add('active-page');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+
+    // ----- Definizione risposte corrette e generazione feedback avanzato -----
+    const soluzioni = {
+        1: { corrette: ['b','c'],   // migrare + conservare
+            feedbackBase: "Migrare verso sud e costruire magazzini per il cibo sono le reazioni più sensate. Le popolazioni dell'età del ferro si spostavano o miglioravano le tecniche di stoccaggio. Pregare da solo non basta, mentre attaccare i vicini può generare guerre distruttive."
+        },
+        2: { corrette: ['a','b'],   // difese + alleanze
+            feedbackBase: "Fortificare il villaggio e creare alleanze erano le risposte più efficaci contro i predoni. La fuga nella foresta è una soluzione temporanea, pagare i predoni li incoraggerebbe a tornare. Storicamente i villaggi costruivano palizzate e stringevano patti."
+        },
+        3: { corrette: ['a'],       // insegnare la tecnica del ferro
+            feedbackBase: "Diffondere la conoscenza del ferro è la scelta migliore! Il ferro ha rivoluzionato l'economia e la guerra, e chi lo condivideva otteneva un vantaggio collettivo. Tenere il segreto indebolirebbe il gruppo; abbandonare il ferro per cercare stagno sarebbe un passo indietro. Lo scambio (D) può essere utile ma non risolve il problema principale della produzione interna."
+        },
+        4: { corrette: ['a','b'],   // guerriero e sacerdote
+            feedbackBase: "Un buon capo nell'Europa del X sec. a.C. univa spesso valore guerriero e saggezza spirituale. Sia il guerriero forte che il sacerdote rispettato potevano guidare la comunità. La sola ricchezza non bastava senza rispetto, e l’anzianità era rispettata ma non sempre garanzia di comando."
+        }
+    };
+
+    function generaFeedback(domandaNum, selectedValues) {
+        const corrette = soluzioni[domandaNum].corrette;
+        const tutteCorretteSelezionate = corrette.every(v => selectedValues.includes(v));
+        const nessunaErrataSelezionata = selectedValues.every(v => corrette.includes(v));
+        const soloErrate = selectedValues.length > 0 && !selectedValues.some(v => corrette.includes(v));
+        
+        let feedbackBase = soluzioni[domandaNum].feedbackBase;
+        
+        // Feedback speciali per casistiche particolari
+        if (domandaNum === 3 && selectedValues.includes('d') && selectedValues.includes('a')) {
+            return "Hai selezionato 'insegnare la tecnica' (A) e 'scambiare il ferro' (D). La strategia migliore è diffondere la conoscenza (A). Scambiare il ferro (D) è secondario ma positivo, complimenti per l'intraprendenza! Tuttavia la risposta più importante è A. Ricorda: senza produzione interna, solo gli scambi non bastano.";
+        }
+        if (domandaNum === 3 && selectedValues.includes('d') && !selectedValues.includes('a')) {
+            return "Scambiare il ferro è utile, ma se non impari a produrlo in modo diffuso nel villaggio resti dipendente dagli altri. La risposta più efficace è insegnare la tecnica (A). In questo caso la risposta corretta principale è solo A.";
+        }
+        if (domandaNum === 1 && selectedValues.includes('b') && !selectedValues.includes('c')) {
+            return "Hai scelto di migrare verso sud: ottima reazione! Tuttavia, se non conservi anche il cibo con magazzini, rischi di non superare l'inverno. La combinazione migliore è migrare + costruire silos (B e C). Continua così!";
+        }
+        if (domandaNum === 1 && selectedValues.includes('c') && !selectedValues.includes('b')) {
+            return "Conservare il cibo è saggio, ma se il clima continua a peggiorare per anni, restare nella stessa zona potrebbe non bastare. La strategia migliore è anche spostarsi verso sud (B). Le tribù spesso facevano entrambe le cose.";
+        }
+        if (domandaNum === 2 && selectedValues.includes('a') && !selectedValues.includes('b')) {
+            return "Fortificare il villaggio è una risposta coraggiosa e valida, ma in molte situazioni storiche le alleanze (B) davano più sicurezza a lungo termine. La combinazione A+B è quella perfetta!";
+        }
+        if (domandaNum === 2 && selectedValues.includes('b') && !selectedValues.includes('a')) {
+            return "Le alleanze sono fondamentali, ma senza difese fisiche il villaggio resta vulnerabile. I forti dell'età del ferro univano palizzate e patti tra tribù. Scegli anche la risposta A per una protezione completa.";
+        }
+        if (domandaNum === 4 && selectedValues.includes('a') && selectedValues.includes('b')) {
+            return "🏆 " + feedbackBase + " Hai scelto entrambe: perfetto! Un capo ideale sapeva unire abilità guerriere e prestigio religioso. Così si otteneva unità e rispetto.";
+        }
+        if (domandaNum === 4 && (selectedValues.includes('a') || selectedValues.includes('b')) && !(selectedValues.includes('a') && selectedValues.includes('b'))) {
+            return "Hai scelto una figura di comando valida (guerriero o sacerdote). Nelle tribù del X sec. a.C. entrambi erano spesso rispettati. Tuttavia la combinazione delle due qualità era ancora più efficace. C'è però anche l'altra opzione corretta!";
+        }
+        if (soloErrate) {
+            if (domandaNum === 1) return "❌ Le scelte selezionate non aiutano la comunità: sacrifici e attacchi ai vicini portano a più problemi. Prova a ripensare: migrare verso terre fertili o conservare il cibo sono le soluzioni storiche.";
+            if (domandaNum === 2) return "❌ Abbandonare o pagare i predoni non ha funzionato nella storia. Le tribù resistevano con fortificazioni e alleanze. Rileggi i contenuti!";
+            if (domandaNum === 3) return "❌ Tenere segreto il ferro o abbandonarlo indebolisce il gruppo. La vera svolta fu CONDIVIDERE la metallurgia del ferro. La risposta corretta è A.";
+            if (domandaNum === 4) return "❌ Ricchezza o sola anzianità non bastavano. I migliori capi erano guerrieri valorosi e/o saggi rispettati. Le risposte giuste sono A e B.";
+            return "⚠️ Nessuna risposta selezionata è corretta per questa domanda. Controlla i materiali della prima pagina!";
+        }
+        if (tutteCorretteSelezionate && nessunaErrataSelezionata) {
+            return "🏆 " + feedbackBase + " Complimenti! Hai individuato tutte le strategie efficaci per questa difficoltà.";
+        }
+        if (selectedValues.length > 0 && !tutteCorretteSelezionate && !soloErrate) {
+            return "⚠️ Hai scelto alcune risposte giuste, ma ne mancano altre. " + feedbackBase;
+        }
+        return feedbackBase;
+    }
+
+    const correggiBtn = document.getElementById('correggiBtn');
+    correggiBtn.addEventListener('click', () => {
+        let punteggioTotale = 0;
+        let maxPunteggio = 4;
+        for (let i = 1; i <= 4; i++) {
+            const domandaDiv = document.querySelector(`.domanda[data-domanda="${i}"]`);
+            const checkboxes = domandaDiv.querySelectorAll('input[type="checkbox"]');
+            const selezionati = [];
+            checkboxes.forEach(cb => {
+                if (cb.checked) selezionati.push(cb.value);
+            });
+            const corretteArray = soluzioni[i].corrette;
+            const feedbackDiv = document.getElementById(`fb${i}`);
+            
+            let corretteSelezionate = selezionati.filter(v => corretteArray.includes(v)).length;
+            let errateSelezionate = selezionati.filter(v => !corretteArray.includes(v)).length;
+            let punteggioDomanda = 0;
+            if (corretteArray.length > 0) {
+                if (errateSelezionate === 0 && corretteSelezionate === corretteArray.length) punteggioDomanda = 1;
+                else if (corretteSelezionate > 0 && errateSelezionate === 0) punteggioDomanda = 0.5;
+                else if (corretteSelezionate > 0 && errateSelezionate > 0) punteggioDomanda = 0.25;
+                else punteggioDomanda = 0;
+            }
+            punteggioTotale += punteggioDomanda;
+            const feedbackTesto = generaFeedback(i, selezionati);
+            feedbackDiv.innerHTML = `<strong>📌 Feedback storico:</strong> ${feedbackTesto}`;
+            feedbackDiv.classList.add('show');
+        }
+        const percentuale = (punteggioTotale / maxPunteggio) * 100;
+        let messaggioFinale = `Hai ottenuto ${Math.round(percentuale)}% di efficacia nelle tue scelte. `;
+        if (percentuale >= 80) messaggioFinale += "Sei un grande capo tribù! Le tue decisioni sono sagge e lungimiranti. 🎉";
+        else if (percentuale >= 50) messaggioFinale += "Buon lavoro, ma puoi migliorare: rivedi i contenuti e prova a combinare più strategie! 💪";
+        else messaggioFinale += "Rileggi la sezione con immagini e video: le reazioni più efficaci si basano su adattamento, alleanze e innovazione. Non arrenderti! 📚";
+        document.getElementById('risultatoGenerale').innerHTML = messaggioFinale;
+        window.scrollTo({ top: document.getElementById('quizArea').offsetTop + 200, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
